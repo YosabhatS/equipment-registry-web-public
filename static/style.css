@@ -1,0 +1,24 @@
+/* Thai font */
+body { font-family: 'TH Sarabun New', Tahoma, sans-serif; font-size: 16px; }
+
+/* status colors */
+.status-broken  { color: #dc2626; font-weight: 600; }
+.status-disposed{ color: #9ca3af; }
+
+/* table row hover */
+.eq-table tr:hover td { background-color: #eff6ff; cursor: pointer; }
+
+/* toast */
+.toast-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem; }
+.toast { padding: 0.75rem 1.25rem; border-radius: 0.5rem; color: #fff; font-size: 0.95rem; box-shadow: 0 2px 8px rgba(0,0,0,0.2); animation: slideIn 0.2s ease; }
+.toast-success { background: #16a34a; }
+.toast-error   { background: #dc2626; }
+.toast-warn    { background: #d97706; }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* nav active */
+.nav-link.active { border-bottom: 2px solid #1d4ed8; color: #1d4ed8; font-weight: 600; }
+
+/* modal backdrop */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 100; display: flex; align-items: center; justify-content: center; }
+.modal-box { background: #fff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; box-shadow: 0 8px 32px rgba(0,0,0,0.2); }

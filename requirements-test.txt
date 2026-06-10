@@ -1,0 +1,4 @@
+# Test-only dependencies (Playwright E2E)
+# Installed on top of requirements.txt in the test image only.
+pytest-playwright==0.5.2
+playwright==1.48.0

@@ -1,0 +1,21 @@
+# Dockerfile.test — image used only for running the Playwright E2E suite.
+# Production deploys keep using the slim Dockerfile in this repo; this image
+# is heavier (~500MB extra) because it ships a real Chromium.
+FROM mcr.microsoft.com/playwright/python:v1.48.0-jammy
+
+RUN apt-get update && apt-get install -y --no-install-recommends fonts-thai-tlwg \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements.txt requirements-test.txt ./
+RUN pip install --no-cache-dir -r requirements.txt -r requirements-test.txt
+
+COPY . ./web/
+
+COPY docker-entrypoint.sh /docker-entrypoint.sh
+RUN chmod +x /docker-entrypoint.sh
+
+EXPOSE 8000
+
+ENTRYPOINT ["/docker-entrypoint.sh"]

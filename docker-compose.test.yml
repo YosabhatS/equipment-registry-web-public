@@ -1,0 +1,10 @@
+# docker-compose override for running the Playwright frontend suite.
+# Use together with the main compose file:
+#   docker compose -f docker-compose.yml -f docker-compose.test.yml build web
+#   docker compose -f docker-compose.yml -f docker-compose.test.yml run --rm --entrypoint "" web \
+#       sh -c "cd /app/web && python -m pytest tests/frontend/ -q"
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.test

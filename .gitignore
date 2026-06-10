@@ -1,0 +1,40 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Test cache & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environment
+venv/
+.venv/
+
+# SQLite databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Generated test result files
+test_results_*.json
+tests/reports/*.json
+
+# Claude Code local settings
+.claude/
+
+# User preferences
+config.json
+
+# Web app environment (contains SECRET_KEY — ห้าม commit)
+.env
+
+# Reset-database snapshots (may contain full equipment dump)
+backups/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

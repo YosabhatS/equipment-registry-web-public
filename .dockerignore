@@ -1,0 +1,45 @@
+# Never bake secrets, snapshots, dev artefacts, or VCS into the image.
+# Keep this in sync with .gitignore for anything that's sensitive at runtime.
+
+# Secrets
+.env
+.env.*
+!.env.production.example
+
+# Reset-database snapshots (contain full equipment data)
+backups/
+
+# Python build / cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+
+# VCS
+.git/
+.gitignore
+.gitattributes
+
+# Test artefacts (tests/ ตัวเองยังต้องอยู่ใน image เพราะ workflow รัน pytest ใน prod image)
+TEST_REPORT.pdf
+test-results/
+playwright-report/
+node_modules/
+tests/reports/
+tests/__pycache__/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Claude / planning
+.claude/
+
+# Docs (README kept for image self-description)
+*.md
+!README.md
